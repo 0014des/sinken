@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>電脳神経衰弱</title>
+    <!-- 日本語フォントとデジタルフォント -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 背景エフェクト -->
+    <div class="bg-animation"></div>
+    <div class="scanline"></div>
+
+    <!-- コンテンツコンテナ -->
+    <div class="main-container">
+        
+        <!-- ロビー画面 -->
+        <div id="lobby-screen" class="screen-panel glass-panel">
+            <h1 class="game-title" data-text="電脳神経衰弱">電脳神経衰弱</h1>
+            
+            <div class="input-group">
+                <label>コードネーム</label>
+                <input type="text" id="username" placeholder="名前を入力" maxlength="10">
+            </div>
+
+            <div class="lobby-columns">
+                <!-- 左：作成 -->
+                <div class="lobby-col">
+                    <h2>ルーム作成</h2>
+                    <div class="input-group">
+                        <input type="text" id="create-room-id" placeholder="部屋ID (例: 101)">
+                    </div>
+                    <div class="settings-row">
+                        <div class="setting">
+                            <span>ペア数</span>
+                            <input type="number" id="pair-count" value="8" min="4" max="12">
+                        </div>
+                        <div class="setting">
+                            <span>モード</span>
+                            <select id="layout">
+                                <option value="grid">整列</option>
+                                <option value="scatter">カオス</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="btn-create" class="neon-btn btn-primary">作成・待機</button>
+                </div>
+
+                <!-- 右：リスト -->
+                <div class="lobby-col">
+                    <div class="list-header">
+                        <h2>稼働中のルーム</h2>
+                        <button id="btn-refresh" class="icon-btn">↻</button>
+                    </div>
+                    <div id="room-list-container" class="cyber-list">
+                        <div class="empty-state">スキャン中...</div>
+                    </div>
+                    
+                    <div class="direct-join">
+                        <input type="text" id="join-room-id" placeholder="IDを直接入力">
+                        <button id="btn-join" class="neon-btn btn-secondary">接続</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-screen" class="hidden">
+            <header class="game-hud">
+                <div class="hud-left">
+                    <div class="hud-label">ルームID</div>
+                    <div id="room-info" class="hud-value">--</div>
+                </div>
+                <div class="hud-center">
+                    <div id="status-msg" class="glitch-text">待機中</div>
+                </div>
+                <div class="hud-right">
+                    <button id="btn-quit" class="neon-btn btn-danger">離脱</button>
+                </div>
+            </header>
+
+            <div id="players-list" class="players-grid"></div>
+
+            <!-- 待機オーバーレイ -->
+            <div id="waiting-area" class="overlay-panel hidden">
+                <div class="loader"></div>
+                <h2>参加者を待機中</h2>
+                <p>現在 <span id="player-count">1</span> / 4 名 接続済み</p>
+                <p class="sub-text">※ホストが開始操作を行うまで始まりません</p>
+                <button id="btn-start-game" class="neon-btn btn-primary hidden">ゲーム開始</button>
+            </div>
+
+            <div id="board-area" class="game-board"></div>
+        </div>
+
+    </div>
+
+    <!-- リザルト -->
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <h2 id="res-msg" class="win-title">作戦終了</h2>
+            <div id="res-actions" class="action-row"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
